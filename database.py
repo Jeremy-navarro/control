@@ -1,11 +1,90 @@
 import json
 import os
+import sys
 import threading
 from datetime import datetime
 from typing import List, Dict, Optional
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "datos.json")
+
+def _carpeta_escribible(carpeta: str) -> bool:
+    """Comprueba que se pueda guardar ahí (sin dejar basura)."""
+    try:
+        os.makedirs(carpeta, exist_ok=True)
+        prueba = os.path.join(carpeta, ".prueba_escritura")
+        with open(prueba, "w", encoding="utf-8") as f:
+            f.write("ok")
+        os.remove(prueba)
+        return True
+    except Exception:
+        return False
+
+
+def _carpeta_datos() -> str:
+    """Carpeta donde vive datos.json.
+
+    OJO con el .exe (onefile): __file__ apunta a la carpeta TEMPORAL
+    %TEMP%\\_MEIxxxx en la que PyInstaller extrae el programa, y esa
+    carpeta se BORRA al cerrar la app. Por eso, al prender de nuevo la
+    PC del profesor, se perdían las PCs registradas y había que volver
+    a agregarlas. Con el .exe, los datos van JUNTO AL .EXE.
+
+    Si ahí no se puede escribir (por ejemplo el .exe en Program Files),
+    se usa una carpeta fija en AppData para no perder nada.
+    """
+    candidatas = []
+    if getattr(sys, "frozen", False):
+        candidatas.append(os.path.dirname(os.path.abspath(sys.executable)))
+    else:
+        candidatas.append(os.path.dirname(os.path.abspath(__file__)))
+    base = (os.environ.get("LOCALAPPDATA")
+            or os.path.join(os.environ.get("USERPROFILE", "."), "AppData", "Local"))
+    candidatas.append(os.path.join(base, "ControlColegio"))
+    for carpeta in candidatas:
+        if _carpeta_escribible(carpeta):
+            return carpeta
+    return candidatas[-1]
+
+
+DATA_PATH = os.path.join(_carpeta_datos(), "datos.json")
 _LOCK = threading.Lock()  # evita conflictos entre el GUI y el servidor
+
+
+def _migrar_datos_viejos():
+    """
+    Si el datos.json definitivo está vacío, recupera uno viejo.
+
+    Busca, por si acaso, en la carpeta temporal de versiones anteriores
+    del .exe (%TEMP%\\_MEIxxxx\\datos.json) por si la app se cerró mal y
+    quedó algo guardado ahí.
+    """
+    try:
+        if os.path.exists(DATA_PATH) and os.path.getsize(DATA_PATH) > 0:
+            return
+    except Exception:
+        return
+    temp = os.environ.get("TEMP", "")
+    if not temp or not os.path.isdir(temp):
+        return
+    try:
+        candidatas = []
+        for nombre in os.listdir(temp):
+            if nombre.startswith("_MEI"):
+                ruta = os.path.join(temp, nombre, "datos.json")
+                try:
+                    if os.path.isfile(ruta) and os.path.getsize(ruta) > 0:
+                        candidatas.append(ruta)
+                except Exception:
+                    pass
+        # el más reciente primero
+        candidatas.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+        if not candidatas:
+            return
+        with open(candidatas[0], "r", encoding="utf-8") as f:
+            datos = json.load(f)
+        if isinstance(datos, dict) and datos.get("computadoras"):
+            _guardar(datos)
+    except Exception:
+        pass
 
 
 def _seguro(func):
@@ -533,3 +612,8 @@ def generar_pdf_desde_json(ip: Optional[str] = None) -> bytes:
     doc.build(elements)
     buffer.seek(0)
     return buffer.read()
+
+
+# Recupera los datos de una versión vieja si el definitivo está vacío.
+# TIENE QUE IR AL FINAL DEL ARCHIVO: usa _guardar().
+_migrar_datos_viejos()

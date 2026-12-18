@@ -1,5 +1,5 @@
-# Configuración de colores para la interfaz
-COLOR_FONDO_TARJETA = "#e8f0fe"
-COLOR_TEXTO_TITULO = "#1a4d8f"
-COLOR_TEXTO_IP = "#333333"
-COLOR_TEXTO_FECHA = "#666666"
+# Configuración de colores para la interfaz (tema oscuro)
+COLOR_FONDO_TARJETA = "#1e293b"
+COLOR_TEXTO_TITULO = "#93c5fd"
+COLOR_TEXTO_IP = "#e2e8f0"
+COLOR_TEXTO_FECHA = "#94a3b8"

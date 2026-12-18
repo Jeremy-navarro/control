@@ -38,28 +38,33 @@ import json
 import urllib.request
 
 # ------------------------------------------------------------------
-#  PALETA DE COLORES (moderna)
+#  PALETA DE COLORES (oscura / moderna, tipo dashboard)
 # ------------------------------------------------------------------
-FONDO_APP   = "#eef2f7"   # fondo general
-HEADER      = "#1e3a8a"   # cabecera azul índigo
-HEADER_OSC  = "#16296b"   # buscador / barra de estado
-ACCENT      = "#2563eb"   # azul de acento
-ACCENT_HOV  = "#1d4ed8"
-TARJETA     = "#ffffff"
-HOVER_CARD  = "#f6f9fd"
-BORDE       = "#e2e8f0"
-SOMBRA      = "#d9e1ec"
-TEXTO       = "#0f172a"
-TEXTO_SUAVE = "#64748b"
-VERDE       = "#10b981"
-VERDE_CLARO = "#d1fae5"
-VERDE_TXT   = "#047857"
-ROJO        = "#ef4444"
-GRIS_PILL   = "#e2e8f0"
-GRIS_TXT    = "#475569"
+FONDO_APP   = "#0f172a"   # fondo general (slate-900)
+HEADER      = "#111827"   # cabecera
+HEADER_OSC  = "#0a1120"   # barra de estado / buscador
+ACCENT      = "#3b82f6"   # azul de acento
+ACCENT_HOV  = "#60a5fa"
+TARJETA     = "#1e293b"   # tarjetas (slate-800)
+HOVER_CARD  = "#263449"   # tarjeta al pasar el ratón
+BORDE       = "#334155"
+SOMBRA      = "#070b14"   # sombra (más oscuro que el fondo)
+TEXTO       = "#e2e8f0"
+TEXTO_SUAVE = "#94a3b8"
+VERDE       = "#34d399"
+VERDE_CLARO = "#064e3b"   # píldora "en línea"
+VERDE_TXT   = "#6ee7b7"
+ROJO        = "#f87171"
+GRIS_PILL   = "#334155"
+GRIS_TXT    = "#cbd5e1"
 
-PALETA_GRUPOS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777",
-                 "#ea580c", "#059669", "#4f46e5", "#ca8a04"]
+# Píldoras / botones pequeños sobre fondo oscuro
+PILL_AZUL_BG, PILL_AZUL_TX = "#172554", "#60a5fa"
+PILL_GRIS_BG, PILL_GRIS_TX = "#334155", "#cbd5e1"
+PILL_ROJO_BG, PILL_ROJO_TX = "#451a1a", "#fca5a5"
+
+PALETA_GRUPOS = ["#3b82f6", "#a78bfa", "#22d3ee", "#f472b6",
+                 "#fb923c", "#34d399", "#818cf8", "#facc15"]
 
 PLACEHOLDER = "Buscar por nombre, IP o grupo..."
 
@@ -72,6 +77,37 @@ def _rect_redondeado(c, x0, y0, x1, y1, radio, **kw):
     for (a, b) in ((x0, y0), (x1 - 2 * r, y0),
                    (x0, y1 - 2 * r), (x1 - 2 * r, y1 - 2 * r)):
         c.create_oval(a, b, a + 2 * r, b + 2 * r, **kw)
+
+
+def titulo_oscuro(ventana):
+    """Pinta la barra de título de Windows en oscuro (Windows 10/11).
+
+    OJO: antes de que la ventana se muestre, GetParent() devuelve 0 y la
+    llamada no tendría efecto; por eso se reintenta tras el mapeo.
+    """
+    import ctypes
+
+    def _pintar():
+        try:
+            hwnd = ctypes.windll.user32.GetParent(ventana.winfo_id())
+            if not hwnd:
+                return False                # aún no está mapeada
+            valor = ctypes.c_int(1)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                hwnd, 20, ctypes.byref(valor), ctypes.sizeof(valor))
+        except Exception:
+            pass                            # si no se puede, no pasa nada
+        return True
+
+    try:
+        ventana.update_idletasks()
+    except Exception:
+        pass
+    if not _pintar():
+        try:
+            ventana.after(300, _pintar)
+        except Exception:
+            pass
 
 
 def obtener_ips():
@@ -125,6 +161,7 @@ class AppColegio(tk.Tk):
         self.title("Control de Laboratorio - Colegio (Modo Local)")
         self.geometry("1180x780")
         self.minsize(980, 660)
+        titulo_oscuro(self)
 
         # Configuración visual base
         self.configure(bg=FONDO_APP)
@@ -133,29 +170,59 @@ class AppColegio(tk.Tk):
         self.style.configure("TFrame", background=FONDO_APP)
         self.style.configure("TLabel", background=FONDO_APP, foreground=TEXTO,
                              font=("Segoe UI", 10))
-        self.style.configure("Title.TLabel", foreground=HEADER,
+        self.style.configure("Title.TLabel", foreground="#93c5fd",
                              font=("Segoe UI", 14, "bold"))
         self.style.configure("BtnAdd.TButton", foreground="white", background=ACCENT,
                              font=("Segoe UI", 9, "bold"))
         self.style.map("BtnAdd.TButton", background=[("active", ACCENT_HOV)])
 
+        # Widgets ttk en oscuro (entradas, combos, botones, pestañas…)
+        self.style.configure("TButton", background="#273449", foreground=TEXTO,
+                             font=("Segoe UI", 9), padding=(10, 5))
+        self.style.map("TButton",
+                       background=[("active", "#334155")],
+                       foreground=[("active", TEXTO)])
+        self.style.configure("TEntry", fieldbackground=TARJETA,
+                             foreground=TEXTO, insertcolor=TEXTO,
+                             bordercolor=BORDE, lightcolor=BORDE,
+                             padding=(6, 4))
+        self.style.configure("TCombobox", fieldbackground=TARJETA,
+                             background="#273449", foreground=TEXTO,
+                             arrowcolor=TEXTO, bordercolor=BORDE,
+                             padding=(6, 4))
+        self.style.map("TCombobox",
+                       fieldbackground=[("readonly", TARJETA)],
+                       foreground=[("readonly", TEXTO)],
+                       selectbackground=[("readonly", TARJETA)],
+                       selectforeground=[("readonly", TEXTO)])
+        self.style.configure("TCheckbutton", background=FONDO_APP,
+                             foreground=TEXTO)
+        self.style.configure("TRadiobutton", background=FONDO_APP,
+                             foreground=TEXTO)
+        # Scrollbars en oscuro (clam: el canal del estilo "Vertical.TScrollbar"
+        # es el que pinta el fondo del canal; el pulgar queda claro y se ve
+        # como "grip", cosa habitual en temas oscuros)
+        for prefijo in ("Vertical", "Horizontal"):
+            self.style.configure(f"{prefijo}.TScrollbar",
+                                 background=FONDO_APP, troughcolor=FONDO_APP,
+                                 bordercolor=FONDO_APP, arrowcolor=TEXTO_SUAVE)
+            self.style.map(f"{prefijo}.TScrollbar",
+                           background=[("active", "#273449"),
+                                       ("pressed", ACCENT)])
+
         # Tablas (Treeview) con el mismo estilo moderno
         self.style.configure("Treeview", background=TARJETA,
                              fieldbackground=TARJETA, foreground=TEXTO,
                              rowheight=26, font=("Segoe UI", 9))
-        self.style.configure("Treeview.Heading", background="#e6edf7",
-                             foreground=HEADER, font=("Segoe UI", 9, "bold"))
+        self.style.configure("Treeview.Heading", background="#0a1120",
+                             foreground="#cbd5e1", font=("Segoe UI", 9, "bold"))
         self.style.map("Treeview",
                        background=[("selected", ACCENT)],
                        foreground=[("selected", "white")])
 
-        # Inicializar datos (JSON)
-        DATA_PATH = os.path.join(os.path.dirname(__file__), "datos.json")
-        if not os.path.exists(DATA_PATH):
-            os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
-            with open(DATA_PATH, "w", encoding="utf-8") as f:
-                json.dump({"computadoras": {}, "actividades": {}}, f,
-                          ensure_ascii=False, indent=2)
+        # Inicializar datos (JSON) - usa SIEMPRE database.DATA_PATH
+        # (con el .exe eso es junto al .exe, nunca la carpeta temporal)
+        self.init_json()
 
         # Variables de instancia
         self.ventana_actividad_abierta = {}   # ip -> Toplevel ventana
@@ -170,9 +237,6 @@ class AppColegio(tk.Tk):
         self._actividad_ip = None             # PC que se ve en la pestaña Actividad
 
         # --- Menú superior ---
-        self._crear_menu()
-
-        # --- Barra de estado (abajo) y cabecera (arriba) ---
         self._crear_barra_estado()
         self._crear_cabecera()
         self._crear_dashboard()
@@ -189,9 +253,11 @@ class AppColegio(tk.Tk):
 
         self._cargar_tarjetas_iniciales()
 
-        # Bucles de la interfaz: reloj (1 s) y datos (3 s)
+        # Bucles de la interfaz: reloj (1 s) y datos (3 s);
+        # la primera refrescada de datos es inmediata para que los
+        # contadores del dashboard no empiecen en cero.
         self.after(1000, self._tick_reloj)
-        self.after(3000, self._bucle_datos)
+        self.after(0, self._bucle_datos)
 
         # Atajos de teclado
         self.bind("<Control-f>", lambda e: (self.entry_busqueda.focus_set(),
@@ -213,38 +279,11 @@ class AppColegio(tk.Tk):
 
     # -----------------------------------------------------------------
     #  MENÚ SUPERIOR
+    #  Eliminado: la barra de menú tk.Menu se ve blanca/clara y choca con el
+    #  tema oscuro; todas sus funciones ya están en los botones de la cabecera.
     # -----------------------------------------------------------------
     def _crear_menu(self):
-        menubar = tk.Menu(self, tearoff=0)
-
-        # --- Archivo ---
-        file_menu = tk.Menu(menubar, tearoff=0)
-        file_menu.add_command(label="Agregar PC", command=self._abrir_dialogo_agregar)
-        file_menu.add_command(label="Editar PC", command=self._accion_editar_pc)
-        file_menu.add_separator()
-        file_menu.add_command(label="Eliminar PC", command=self._accion_eliminar_pc)
-        file_menu.add_separator()
-        file_menu.add_command(label="Salir", command=self.quit)
-
-        # --- Ver ---
-        view_menu = tk.Menu(menubar, tearoff=0)
-        view_menu.add_command(label="Monitor en vivo", command=self._monitor_en_vivo)
-        view_menu.add_command(label="Mis IPs (para los alumnos)...", command=self._mostrar_ips)
-        view_menu.add_command(label="Informe por PC", command=self._mostrar_informe_pc)
-        view_menu.add_command(label="Informe General", command=self._mostrar_informe_general)
-        view_menu.add_separator()
-        view_menu.add_command(label="Exportar Informe a TXT...", command=self._exportar_txt)
-        view_menu.add_command(label="Exportar a PDF", command=self._exportar_pdf)
-
-        # --- Ayuda ---
-        help_menu = tk.Menu(menubar, tearoff=0)
-        help_menu.add_command(label="Acerca de...", command=self._mostrar_acerca_de)
-
-        menubar.add_cascade(label="Archivo", menu=file_menu)
-        menubar.add_cascade(label="Ver", menu=view_menu)
-        menubar.add_cascade(label="Ayuda", menu=help_menu)
-
-        self.config(menu=menubar)
+        pass
 
     # -----------------------------------------------------------------
     #  BARRA DE ESTADO (pie)
@@ -270,7 +309,7 @@ class AppColegio(tk.Tk):
         self.lbl_senal_estado.pack(side="left", padx=(20, 0))
 
         tk.Label(barra, text="Colegio · datos.json", bg=HEADER_OSC,
-                 fg="#64748b", font=("Segoe UI", 8)).pack(side="right", padx=14)
+                 fg="#94a3b8", font=("Segoe UI", 8)).pack(side="right", padx=14)
 
     def _tick_reloj(self):
         try:
@@ -316,7 +355,8 @@ class AppColegio(tk.Tk):
                  font=("Segoe UI", 12)).pack(side="left")
         self.entry_busqueda = tk.Entry(
             marco_q, width=26, font=("Segoe UI", 10), relief="flat", bd=0,
-            bg=HEADER_OSC, fg="#7d93c9", insertbackground="white")
+            bg=TARJETA, fg="#7d93c9", insertbackground="white",
+            highlightthickness=1, highlightbackground=BORDE)
         self.entry_busqueda.pack(side="left", ipadx=8, ipady=6, padx=(5, 0))
         self._configurar_placeholder()
         self.entry_busqueda.bind("<KeyRelease>",
@@ -334,8 +374,8 @@ class AppColegio(tk.Tk):
             self._boton_cabecera(acciones, texto, cmd, destacado)
 
     def _boton_cabecera(self, parent, texto, comando, destacado=False):
-        normal = ACCENT if destacado else "#334e9e"
-        encima = ACCENT_HOV if destacado else "#3f5db0"
+        normal = ACCENT if destacado else "#1f2937"
+        encima = ACCENT_HOV if destacado else "#374151"
         b = tk.Button(parent, text=texto, command=comando, bg=normal, fg="white",
                       activebackground=encima, activeforeground="white",
                       relief="flat", bd=0, padx=12, pady=7,
@@ -497,10 +537,12 @@ class AppColegio(tk.Tk):
     def _crear_notebook(self):
         self.style.configure("TNotebook", background=FONDO_APP, borderwidth=0)
         self.style.configure("TNotebook.Tab", padding=(18, 9),
-                             font=("Segoe UI", 10, "bold"))
+                             font=("Segoe UI", 10, "bold"),
+                             background="#162134", foreground="#94a3b8")
         self.style.map("TNotebook.Tab",
                        background=[("selected", TARJETA)],
-                       foreground=[("selected", HEADER)])
+                       foreground=[("selected", TEXTO),
+                                   ("active", TEXTO)])
 
         self.notebook = ttk.Notebook(self)
         self.notebook.pack(fill="both", expand=True, padx=18, pady=(12, 8))
@@ -712,7 +754,7 @@ class AppColegio(tk.Tk):
                           font=("Segoe UI", 9, "bold"))
         lbl_ip.pack(side="left")
         lbl_grupo = tk.Label(f2, text=" " + grupo + " ",
-                             bg=color_grupo + "22" if False else "#eef2ff",
+                             bg=color_grupo + "22" if False else "#0f172a",
                              fg=color_grupo, font=("Segoe UI", 8, "bold"),
                              padx=6, pady=1)
         lbl_grupo.pack(side="left", padx=(10, 0))
@@ -732,13 +774,14 @@ class AppColegio(tk.Tk):
         f4.pack(fill="x", pady=(8, 0))
         self._boton_mini(f4, "👁  Ver actividad",
                          lambda: self._ver_actividad_ventana(ip, nombre),
-                         bg="#eff6ff", fg=ACCENT)
+                         bg=PILL_AZUL_BG, fg=PILL_AZUL_TX,
+                         hover="#1e40af")
         self._boton_mini(f4, "✏️  Editar",
                          lambda: self._accion_editar_pc_dialog(
                              ip, nombre, grupo),
-                         bg="#f1f5f9", fg=TEXTO)
+                         bg=PILL_GRIS_BG, fg=PILL_GRIS_TX)
         self._boton_mini(f4, "⋯", lambda: self._menu_desde_boton(ip, f4),
-                         bg="#f1f5f9", fg=TEXTO)
+                         bg=PILL_GRIS_BG, fg=PILL_GRIS_TX)
 
         # --- recoger widgets que cambian de color al pasar el ratón ---
         bg_widgets = [tarjeta, cuerpo, f1, f2, f3, f4, lbl_dot, lbl_ip,
@@ -765,13 +808,14 @@ class AppColegio(tk.Tk):
         if self.ip_seleccionado == ip:
             tarjeta.config(highlightbackground=ACCENT)
 
-    def _boton_mini(self, parent, texto, comando, bg="#f1f5f9", fg=TEXTO):
+    def _boton_mini(self, parent, texto, comando, bg=PILL_GRIS_BG,
+                    fg=PILL_GRIS_TX, hover="#475569"):
         b = tk.Button(parent, text=texto, command=comando, bg=bg, fg=fg,
-                      activebackground="#e2e8f0", activeforeground=fg,
+                      activebackground=hover, activeforeground=fg,
                       relief="flat", bd=0, padx=9, pady=3,
                       font=("Segoe UI", 8, "bold"), cursor="hand2")
         b.pack(side="left", padx=(0, 6))
-        b.bind("<Enter>", lambda e: b.config(bg="#e2e8f0"))
+        b.bind("<Enter>", lambda e: b.config(bg=hover))
         b.bind("<Leave>", lambda e: b.config(bg=bg))
         return b
 
@@ -910,6 +954,7 @@ class AppColegio(tk.Tk):
 
         top = tk.Toplevel(self)
         top.title("➕ Agregar computadora")
+        titulo_oscuro(top)
         top.geometry("470x340")
         top.configure(bg=FONDO_APP)
         top.transient(self)
@@ -971,8 +1016,8 @@ class AppColegio(tk.Tk):
                   font=("Segoe UI", 10, "bold"), cursor="hand2"
                   ).pack(side="left", padx=(0, 10))
         tk.Button(botones, text="Cancelar", command=self._cerrar_dialogo_agregar,
-                  bg="#e2e8f0", fg=TEXTO, activebackground="#cbd5e1",
-                  activeforeground=TEXTO, relief="flat", bd=0, padx=16, pady=7,
+                  bg=PILL_GRIS_BG, fg=PILL_GRIS_TX, activebackground="#475569",
+                  activeforeground=PILL_GRIS_TX, relief="flat", bd=0, padx=16, pady=7,
                   font=("Segoe UI", 10), cursor="hand2").pack(side="left")
 
         self.cuadros_ip[0].focus_set()
@@ -1041,6 +1086,7 @@ class AppColegio(tk.Tk):
                                  grupo_actual: str):
         top = tk.Toplevel(self)
         top.title("Editar Computadora")
+        titulo_oscuro(top)
         top.geometry("420x260")
         top.configure(bg=FONDO_APP)
         top.transient(self)
@@ -1091,8 +1137,10 @@ class AppColegio(tk.Tk):
                   relief="flat", bd=0, padx=16, pady=6,
                   font=("Segoe UI", 10, "bold"), cursor="hand2"
                   ).pack(side="left", padx=(0, 10))
-        tk.Button(botones, text="Cancelar", command=top.destroy, bg="#e2e8f0",
-                  fg=TEXTO, relief="flat", bd=0, padx=14, pady=6,
+        tk.Button(botones, text="Cancelar", command=top.destroy,
+                  bg=PILL_GRIS_BG, fg=PILL_GRIS_TX,
+                  activebackground="#475569", activeforeground=PILL_GRIS_TX,
+                  relief="flat", bd=0, padx=14, pady=6,
                   font=("Segoe UI", 10), cursor="hand2").pack(side="left")
 
     def _accion_eliminar_pc(self):
@@ -1240,7 +1288,7 @@ class AppColegio(tk.Tk):
         tk.Label(
             ventana,
             text="📡 Estas son las IPs de esta PC",
-            font=("Segoe UI", 13, "bold"), bg=FONDO_APP, fg=HEADER,
+            font=("Segoe UI", 13, "bold"), bg=FONDO_APP, fg="#93c5fd",
         ).pack(pady=(14, 2))
         tk.Label(
             ventana,
@@ -1339,7 +1387,7 @@ class AppColegio(tk.Tk):
         ctrl = tk.Frame(ventana, bg=FONDO_APP)
         ctrl.pack(fill="x", padx=10, pady=(8, 0))
         tk.Label(ctrl, text="Control remoto (elige una PC):",
-                 font=("Segoe UI", 9, "bold"), bg=FONDO_APP, fg=HEADER
+                 font=("Segoe UI", 9, "bold"), bg=FONDO_APP, fg="#93c5fd"
                  ).pack(side="left")
         for texto, cmd in (("🖥 Ver pantalla", "pantalla"),
                            ("🔒 Bloquear", "bloquear"),
@@ -1383,7 +1431,7 @@ class AppColegio(tk.Tk):
         barra.pack(side="right", fill="y")
 
         tree.tag_configure("online", background=VERDE_CLARO)
-        tree.tag_configure("offline", background="#fef2f2")
+        tree.tag_configure("offline", background="#3b1515")
         self._monitor_tree = tree
 
         def refrescar():
@@ -1605,7 +1653,7 @@ class AppColegio(tk.Tk):
         info = tk.Frame(ventana, bg=FONDO_APP, pady=8)
         info.pack(fill="x", padx=10)
         tk.Label(info, text=f"PC: {nombre} ({ip})",
-                 font=("Segoe UI", 12, "bold"), bg=FONDO_APP, fg=HEADER
+                 font=("Segoe UI", 12, "bold"), bg=FONDO_APP, fg="#93c5fd"
                  ).pack(side="left")
         grupo = obtener_grupo_por_ip(ip)
         tk.Label(info, text=f"Grupo: {grupo}", font=("Segoe UI", 9),
@@ -1617,7 +1665,7 @@ class AppColegio(tk.Tk):
         # Resumen de tiempo (se actualiza con "Refrescar")
         lbl_resumen = tk.Label(
             ventana, text="", font=("Segoe UI", 10, "bold"),
-            bg="#e6edf7", fg=HEADER, anchor="w", padx=12, pady=5)
+            bg="#172554", fg="#93c5fd", anchor="w", padx=12, pady=5)
         lbl_resumen.pack(fill="x", padx=10, pady=(0, 6))
 
         # Barra de botones ANTES de la tabla: así nunca se recorta abajo
@@ -1683,42 +1731,42 @@ class AppColegio(tk.Tk):
         tk.Button(
             btn_frame, text="🔄 Refrescar",
             command=refrescar_tree,
-            bg="#d1fae5", fg=VERDE_TXT, font=("Segoe UI", 9), cursor="hand2",
+            bg=VERDE_CLARO, fg=VERDE_TXT, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=10, pady=4
         ).pack(side="left", padx=5)
 
         tk.Button(
             btn_frame, text="Registrar nueva actividad",
             command=lambda: self._nueva_actividad_form(ip, nombre, ventana, tree),
-            bg="#eff6ff", fg=ACCENT, font=("Segoe UI", 9), cursor="hand2",
+            bg=PILL_AZUL_BG, fg=PILL_AZUL_TX, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=10, pady=4
         ).pack(side="left", padx=5)
 
         tk.Button(
             btn_frame, text="Eliminar selección",
             command=lambda: self._eliminar_actividad_seleccionada(tree, ip, ventana),
-            bg="#fef2f2", fg="#b91c1c", font=("Segoe UI", 9), cursor="hand2",
+            bg=PILL_ROJO_BG, fg=PILL_ROJO_TX, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=10, pady=4
         ).pack(side="left", padx=5)
 
         tk.Button(
             btn_frame, text="Generar informe (texto)",
             command=lambda: self._mostrar_informe_texto(ip, ventana),
-            bg="#eff6ff", fg=ACCENT, font=("Segoe UI", 9), cursor="hand2",
+            bg=PILL_AZUL_BG, fg=PILL_AZUL_TX, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=10, pady=4
         ).pack(side="left", padx=5)
 
         tk.Button(
             btn_frame, text="Exportar a PDF",
             command=lambda: self._exportar_pdf_ventana(ip, ventana),
-            bg="#eff6ff", fg=ACCENT, font=("Segoe UI", 9), cursor="hand2",
+            bg=PILL_AZUL_BG, fg=PILL_AZUL_TX, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=10, pady=4
         ).pack(side="left", padx=5)
 
         tk.Button(
             btn_frame, text="Volver a PCs",
             command=self._volver_a_pcs,
-            bg="#e2e8f0", fg=TEXTO, font=("Segoe UI", 9), cursor="hand2",
+            bg=PILL_GRIS_BG, fg=PILL_GRIS_TX, font=("Segoe UI", 9), cursor="hand2",
             relief="flat", bd=0, padx=12, pady=4
         ).pack(side="right", padx=5)
 
@@ -1734,6 +1782,7 @@ class AppColegio(tk.Tk):
         """Formulario para registrar una nueva actividad (siempre emergente)."""
         win = tk.Toplevel(self)
         win.title("Nueva actividad")
+        titulo_oscuro(win)
         win.geometry("400x280")
         win.configure(bg=FONDO_APP)
         win.transient(self)
@@ -1753,7 +1802,9 @@ class AppColegio(tk.Tk):
         entry_dur.pack(pady=5)
 
         ttk.Label(win, text="Notas (opcional):").pack(pady=(10, 0))
-        text_notas = tk.Text(win, width=30, height=3)
+        text_notas = tk.Text(win, width=30, height=3, bg=TARJETA, fg=TEXTO,
+                             insertbackground=TEXTO, relief="solid", bd=1,
+                             highlightbackground=BORDE)
         text_notas.pack(pady=5)
 
         def guardar():
@@ -1838,13 +1889,13 @@ class AppColegio(tk.Tk):
                                 self._informe_desde_combo)
 
         for texto, comando, bg, fg in (
-            ("🔄 Ver", self._informe_desde_combo, "#eff6ff", ACCENT),
-            ("📋 Copiar", self._informe_copiar, "#f1f5f9", TEXTO),
-            ("💾 TXT", self._exportar_txt, "#f1f5f9", TEXTO),
-            ("📑 PDF", self._exportar_pdf, "#eff6ff", ACCENT),
+            ("🔄 Ver", self._informe_desde_combo, PILL_AZUL_BG, PILL_AZUL_TX),
+            ("📋 Copiar", self._informe_copiar, PILL_GRIS_BG, PILL_GRIS_TX),
+            ("💾 TXT", self._exportar_txt, PILL_GRIS_BG, PILL_GRIS_TX),
+            ("📑 PDF", self._exportar_pdf, PILL_AZUL_BG, PILL_AZUL_TX),
         ):
             tk.Button(barra, text=texto, command=comando, bg=bg, fg=fg,
-                      activebackground="#e2e8f0", activeforeground=fg,
+                      activebackground="#475569", activeforeground=fg,
                       relief="flat", bd=0, padx=11, pady=5,
                       font=("Segoe UI", 9, "bold"), cursor="hand2"
                       ).pack(side="left", padx=(0, 6))
@@ -1853,7 +1904,10 @@ class AppColegio(tk.Tk):
                  bg=FONDO_APP, fg=TEXTO_SUAVE, font=("Segoe UI", 8)
                  ).pack(side="right")
 
-        self.text_informe = tk.Text(win, bg="white", fg=HEADER,
+        self.text_informe = tk.Text(win, bg="#0a1120", fg=TEXTO,
+                                    insertbackground=TEXTO,
+                                    selectbackground=ACCENT,
+                                    selectforeground="white",
                                     font=("Consolas", 9), relief="solid",
                                     bd=1, padx=12, pady=10)
         self.text_informe.pack(fill="both", expand=True, padx=14, pady=(4, 14))

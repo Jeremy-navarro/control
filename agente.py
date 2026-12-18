@@ -44,6 +44,56 @@ user32 = ctypes.windll.user32
 MI_TITULO = "Agente Control Colegio"    # ventana propia (no se registra)
 
 # ------------------------------------------------------------
+#  PALETA DE COLORES (oscura / moderna, igual que el Control)
+# ------------------------------------------------------------
+UI_FONDO   = "#0f172a"   # fondo de las ventanas
+UI_TARJETA = "#1e293b"   # campos y recuadros
+UI_BORDE   = "#334155"
+UI_TEXTO   = "#e2e8f0"
+UI_SUAVE   = "#94a3b8"
+UI_VERDE   = "#6ee7b7"
+UI_VERDE_BG = "#064e3b"
+UI_ROJO    = "#f87171"
+UI_ROJO_BG = "#451a1a"
+UI_AZUL_BG = "#172554"
+UI_AZUL_TX = "#60a5fa"
+UI_GRIS_BG = "#334155"
+UI_GRIS_TX = "#cbd5e1"
+UI_AMBAR   = "#fbbf24"
+UI_TITULO  = "#93c5fd"
+
+
+def titulo_oscuro(ventana):
+    """Pinta la barra de título de Windows en oscuro (Windows 10/11).
+
+    OJO: antes de que la ventana se muestre, GetParent() devuelve 0 y la
+    llamada no tendría efecto; por eso se reintenta tras el mapeo.
+    """
+    import ctypes
+
+    def _pintar():
+        try:
+            hwnd = ctypes.windll.user32.GetParent(ventana.winfo_id())
+            if not hwnd:
+                return False                # aún no está mapeada
+            valor = ctypes.c_int(1)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                hwnd, 20, ctypes.byref(valor), ctypes.sizeof(valor))
+        except Exception:
+            pass                            # si no se puede, no pasa nada
+        return True
+
+    try:
+        ventana.update_idletasks()
+    except Exception:
+        pass
+    if not _pintar():
+        try:
+            ventana.after(300, _pintar)
+        except Exception:
+            pass
+
+# ------------------------------------------------------------
 #  Carpetas y archivo de configuración
 # ------------------------------------------------------------
 if getattr(sys, "frozen", False):
@@ -696,44 +746,53 @@ def crear_interfaz(cola, estado, detener_flag):
     raiz.title(MI_TITULO)
     raiz.geometry("440x400")
     raiz.resizable(False, False)
-    raiz.configure(bg="#f0f4f8")
+    raiz.configure(bg=UI_FONDO)
+    titulo_oscuro(raiz)
     raiz.withdraw()   # arranca OCULTA: solo se ve tras la contraseña
 
     # --- Titulo ---
     tk.Label(raiz, text="AGENTE DE SUPERVISION", font=("Segoe UI", 13, "bold"),
-             bg="#f0f4f8").pack(pady=(12, 2))
+             bg=UI_FONDO, fg=UI_TITULO).pack(pady=(12, 2))
     tk.Label(raiz, text=f"Esta PC: {ip_local()}", font=("Segoe UI", 9),
-             bg="#f0f4f8").pack()
+             bg=UI_FONDO, fg=UI_SUAVE).pack()
     lbl_estado = tk.Label(raiz, text=estado["conexion"], font=("Segoe UI", 9, "bold"),
-                          fg="#b00020", bg="#f0f4f8")
+                          fg=UI_VERDE if estado.get("conexion") == "Conectado"
+                          else UI_ROJO, bg=UI_FONDO)
     lbl_estado.pack(pady=(2, 8))
 
     # Registros guardados esperando poder enviarse (cola offline)
     lbl_cola = tk.Label(raiz, text="", font=("Segoe UI", 8),
-                        bg="#f0f4f8", fg="#92400e")
+                        bg=UI_FONDO, fg=UI_AMBAR)
     lbl_cola.pack()
 
     # --- Configuracion: IP del profesor en cuadritos ---
     marco = tk.LabelFrame(raiz, text=" IP del profesor ", font=("Segoe UI", 9, "bold"),
-                          bg="#f0f4f8", padx=8, pady=8)
+                          bg=UI_FONDO, fg=UI_TITULO, padx=8, pady=8,
+                          highlightbackground=UI_BORDE)
     marco.pack(fill="x", padx=14, pady=4)
 
-    fila = tk.Frame(marco, bg="#f0f4f8")
+    fila = tk.Frame(marco, bg=UI_FONDO)
     fila.pack()
 
-    tk.Label(fila, text="IP:", bg="#f0f4f8").pack(side="left")
+    tk.Label(fila, text="IP:", bg=UI_FONDO, fg=UI_TEXTO).pack(side="left")
     cuadros = []
     for i in range(4):
         if i > 0:
-            tk.Label(fila, text=".", bg="#f0f4f8",
+            tk.Label(fila, text=".", bg=UI_FONDO, fg=UI_TEXTO,
                      font=("Segoe UI", 10, "bold")).pack(side="left")
-        c = tk.Entry(fila, width=4, justify="center", font=("Segoe UI", 10))
+        c = tk.Entry(fila, width=4, justify="center", font=("Segoe UI", 10),
+                     bg=UI_TARJETA, fg=UI_TEXTO, insertbackground=UI_TEXTO,
+                     relief="solid", bd=1, highlightbackground=UI_BORDE)
         c.pack(side="left", padx=1)
         c.bind("<KeyRelease>", lambda e, idx=i: _autoavanzar(cuadros, idx))
         cuadros.append(c)
 
-    tk.Label(fila, text="  Puerto:", bg="#f0f4f8").pack(side="left")
-    entry_puerto = tk.Entry(fila, width=6, justify="center", font=("Segoe UI", 10))
+    tk.Label(fila, text="  Puerto:", bg=UI_FONDO, fg=UI_TEXTO).pack(side="left")
+    entry_puerto = tk.Entry(fila, width=6, justify="center",
+                            font=("Segoe UI", 10),
+                            bg=UI_TARJETA, fg=UI_TEXTO,
+                            insertbackground=UI_TEXTO,
+                            relief="solid", bd=1, highlightbackground=UI_BORDE)
     entry_puerto.pack(side="left", padx=2)
 
     # Cargar lo que ya estuviera guardado
@@ -770,22 +829,28 @@ def crear_interfaz(cola, estado, detener_flag):
             guardar_config("", 5050)
             messagebox.showinfo("Borrado", "IP eliminada. El agente dejara de enviar.")
 
-    botones = tk.Frame(marco, bg="#f0f4f8")
+    botones = tk.Frame(marco, bg=UI_FONDO)
     botones.pack(pady=(8, 0))
     tk.Button(botones, text="Guardar IP", command=accion_guardar,
-              bg="#d1fae5", fg="#065f46", font=("Segoe UI", 9, "bold"),
+              bg=UI_VERDE_BG, fg=UI_VERDE, activebackground="#065f46",
+              activeforeground=UI_VERDE, relief="flat", bd=0,
+              font=("Segoe UI", 9, "bold"),
               width=12, cursor="hand2").pack(side="left", padx=4)
     tk.Button(botones, text="Probar", command=lambda: messagebox.showinfo(
         "Prueba", probar_conexion()[1]),
-        bg="#e0e7ff", fg="#3730a3", font=("Segoe UI", 9), width=8,
+        bg=UI_AZUL_BG, fg=UI_AZUL_TX, activebackground="#1e40af",
+        activeforeground=UI_AZUL_TX, relief="flat", bd=0,
+        font=("Segoe UI", 9), width=8,
         cursor="hand2").pack(side="left", padx=4)
     tk.Button(botones, text="Borrar IP", command=accion_borrar,
-        bg="#fee2e2", fg="#991b1b", font=("Segoe UI", 9), width=8,
+        bg=UI_ROJO_BG, fg="#fca5a5", activebackground="#7f1d1d",
+        activeforeground="#fca5a5", relief="flat", bd=0,
+        font=("Segoe UI", 9), width=8,
         cursor="hand2").pack(side="left", padx=4)
 
     # --- Estado de la captura ---
     lbl_ventana = tk.Label(raiz, text="Ventana actual: -", font=("Segoe UI", 8),
-                           fg="#444", bg="#f0f4f8")
+                           fg=UI_SUAVE, bg=UI_FONDO)
     lbl_ventana.pack(pady=(6, 0))
 
     # --- Dialogo de contraseña (devuelve True si es correcta) ---
@@ -804,16 +869,24 @@ def crear_interfaz(cola, estado, detener_flag):
         raiz.deiconify()
         dlg = tk.Toplevel(raiz)
         dlg.title(f"{MI_TITULO} - Contraseña requerida")
-        dlg.geometry("330x150")
+        dlg.geometry("340x180")
         dlg.resizable(False, False)
+        dlg.configure(bg=UI_FONDO)
+        titulo_oscuro(dlg)
         dlg.transient(raiz)
         dlg.grab_set()
         dlg.attributes("-topmost", True)
-        tk.Label(dlg, text=que_pide, font=("Segoe UI", 9)).pack(pady=(14, 6))
-        entrada = tk.Entry(dlg, show="*", width=24, font=("Segoe UI", 10))
+        tk.Label(dlg, text=que_pide, font=("Segoe UI", 9),
+                 bg=UI_FONDO, fg=UI_TEXTO, wraplength=300,
+                 justify="center").pack(pady=(14, 6))
+        entrada = tk.Entry(dlg, show="*", width=24, font=("Segoe UI", 10),
+                           bg=UI_TARJETA, fg=UI_TEXTO,
+                           insertbackground=UI_TEXTO, relief="solid", bd=1,
+                           highlightbackground=UI_BORDE)
         entrada.pack(pady=4)
         entrada.focus_set()
-        aviso = tk.Label(dlg, text="", fg="#b00020", font=("Segoe UI", 8))
+        aviso = tk.Label(dlg, text="", fg=UI_ROJO, bg=UI_FONDO,
+                         font=("Segoe UI", 8))
         aviso.pack()
 
         def cerrar():
@@ -839,10 +912,14 @@ def crear_interfaz(cola, estado, detener_flag):
 
         dlg.protocol("WM_DELETE_WINDOW", cerrar)
         entrada.bind("<Return>", verificar)
-        tk.Button(dlg, text="Aceptar", command=verificar).pack(pady=8)
+        tk.Button(dlg, text="Aceptar", command=verificar,
+                  bg=UI_AZUL_BG, fg="white", activebackground="#1e40af",
+                  activeforeground="white", relief="flat", bd=0,
+                  font=("Segoe UI", 9, "bold"), width=12,
+                  cursor="hand2").pack(pady=8)
 
     # --- Botones inferiores ---
-    inferiores = tk.Frame(raiz, bg="#f0f4f8")
+    inferiores = tk.Frame(raiz, bg=UI_FONDO)
     inferiores.pack(side="bottom", fill="x", pady=10)
 
     def ocultar():
@@ -896,33 +973,39 @@ def crear_interfaz(cola, estado, detener_flag):
         if activo:
             btn_inicio.config(
                 text="Desactivar arranque con Windows",
-                bg="#fee2e2", fg="#991b1b")
+                bg=UI_ROJO_BG, fg="#fca5a5",
+                activebackground="#7f1d1d", activeforeground="#fca5a5")
             lbl_inicio.config(
                 text="Arranque con Windows: ACTIVO (se inicia solo al prender)",
-                fg="#b00020")
+                fg="#fca5a5")
         else:
             btn_inicio.config(
                 text="Activar arranque con Windows",
-                bg="#d1fae5", fg="#065f46")
+                bg=UI_VERDE_BG, fg=UI_VERDE,
+                activebackground="#065f46", activeforeground=UI_VERDE)
             lbl_inicio.config(
                 text="Arranque con Windows: DESACTIVADO (abrir a mano)",
-                fg="#065f46")
+                fg=UI_VERDE)
 
     lbl_inicio = tk.Label(raiz, text="", font=("Segoe UI", 8),
-                          bg="#f0f4f8", fg="#444")
+                          bg=UI_FONDO, fg=UI_SUAVE)
     lbl_inicio.pack(side="bottom", pady=(0, 2))
 
     btn_inicio = tk.Button(inferiores, text="", command=alternar_inicio,
                            font=("Segoe UI", 9, "bold"), width=30,
-                           cursor="hand2")
+                           relief="flat", bd=0, cursor="hand2")
     btn_inicio.pack(pady=2)
     actualizar_inicio()
 
     tk.Button(inferiores, text="Ocultar a la bandeja", command=ocultar,
-              bg="#e5e7eb", font=("Segoe UI", 9), width=30,
+              bg=UI_GRIS_BG, fg=UI_GRIS_TX, activebackground="#475569",
+              activeforeground=UI_GRIS_TX, relief="flat", bd=0,
+              font=("Segoe UI", 9), width=30,
               cursor="hand2").pack(pady=2)
     tk.Button(inferiores, text="Detener (pide contraseña)", command=detener,
-              bg="#fee2e2", fg="#991b1b", font=("Segoe UI", 9, "bold"),
+              bg=UI_ROJO_BG, fg="#fca5a5", activebackground="#7f1d1d",
+              activeforeground="#fca5a5", relief="flat", bd=0,
+              font=("Segoe UI", 9, "bold"),
               width=30, cursor="hand2").pack(pady=2)
 
     # Cerrar con la X tambien se va a la bandeja (no detiene nada)
@@ -968,7 +1051,7 @@ def crear_interfaz(cola, estado, detener_flag):
     def refrescar():
         try:
             lbl_estado.config(text=estado["conexion"],
-                              fg="#065f46" if estado["conexion"] == "Conectado" else "#b00020")
+                              fg=UI_VERDE if estado["conexion"] == "Conectado" else UI_ROJO)
             v = estado.get("ventana") or "-"
             lbl_ventana.config(text=f"Ventana actual: {v[:48]}")
             n = pendientes()
@@ -1019,48 +1102,254 @@ def vigilante():
         time.sleep(3)                  # relanzar tras caída
 
 
-def comprobar_lock_duplicado(lock: str) -> bool:
-    """Comprueba si ya hay un agente corriendo (lock con PID vivo).
+# ------------------------------------------------------------
+#  LOCK JSON  (va en la MISMA CARPETA del agente, no en Temp)
+#
+#  En las PC de los alumnos el lock viejo estaba en %TEMP% y al
+#  prender la PC daba «Access is denied» (permisos / antivirus),
+#  impidiendo abrir el agente. Ahora es un JSON con el atributo
+#  "activo" (true/false) + el PID, y SIEMPRE que haya un conflicto
+#  o un "denied" se pide la CONTRASEÑA antes de continuar.
+# ------------------------------------------------------------
+LOCK_JSON = os.path.join(CARPETA, "agente_colegio.lock.json")
+ATRIB_NORMAL = 0x80       # NORMAL: sin OCULTO/SISTEMA (esos causan «denied»)
 
-    Si el lock existe pero el PID no es válido o ya no vive, lo borra
-    y devuelve False (no es duplicado).
-    """
-    if not os.path.exists(lock):
-        return False
+# Locks VIEJOS: los que estaban en Temp y daban «Access is denied» al
+# prender la PC del alumno. Se BUSCAN y se BORRAN en cada arranque para
+# que el único que mande sea el JSON nuevo (LOCK_JSON).
+LOCKS_VIEJOS = [
+    os.path.join(os.environ.get("TEMP", "."), "agente_colegio.lock"),
+    os.path.join(os.environ.get("TMP", "."), "agente_colegio.lock"),
+    os.path.join(os.environ.get("TEMP", "."), "agente_colegio.lock.json"),
+    os.path.join(os.environ.get("TMP", "."), "agente_colegio.lock.json"),
+    os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Temp",
+                 "agente_colegio.lock"),
+    os.path.join(CARPETA, "agente_colegio.lock"),    # legacy junto al agente
+]
+LOCK_VIEJO_TEMP = LOCKS_VIEJOS[0]   # por si algún test lo referencia
+
+
+def _normalizar_atributos(ruta):
+    """Quita OCULTO/SISTEMA para poder volver a escribir el archivo."""
     try:
-        with open(lock, "r") as f:
-            contenido = f.read().strip()
-        viejo = int(contenido)
-    except Exception:
-        # Lock corrupto o vacío: borrar y continuar
-        try:
-            os.remove(lock)
-        except Exception:
-            pass
-        return False
-    if viejo == os.getpid():
-        return False
-    if proceso_vivo(viejo):
-        return True
-    # PID muerto: borrar el lock viejo y seguir
-    try:
-        os.remove(lock)
+        ctypes.windll.kernel32.SetFileAttributesW(ruta, ATRIB_NORMAL)
     except Exception:
         pass
-    return False
+
+
+def _limpiar_locks_viejos():
+    """Busca y BORRA los locks viejos (Temp y demás) en cada arranque.
+
+    Así no vuelve a saltar nunca más el error «Access is denied» del
+    archivo temporal: lo que manda es LOCK_JSON, el JSON nuevo que
+    vive junto al agente.
+    """
+    vistos = {os.path.abspath(LOCK_JSON).lower()}
+    for ruta in LOCKS_VIEJOS:
+        try:
+            r = os.path.abspath(ruta)
+        except Exception:
+            continue
+        if r.lower() in vistos:
+            continue
+        vistos.add(r.lower())
+        try:
+            if not os.path.exists(r):
+                continue
+            _normalizar_atributos(r)    # por si tiene SISTEMA y daba denied
+            os.remove(r)                # si aun así no se puede, no estorba
+        except Exception:
+            pass
+
+
+def leer_lock(ruta):
+    """Lee el lock JSON. Devuelve (datos, motivo).
+
+    motivo: None (ok o archivo inexistente) | "denegado" | "corrupto"
+    """
+    try:
+        with open(ruta, "r", encoding="utf-8") as f:
+            datos = json.load(f)
+        return (datos if isinstance(datos, dict) else None), None
+    except FileNotFoundError:
+        return None, None
+    except PermissionError:
+        return None, "denegado"      # Windows no deja leerlo
+    except Exception:
+        return None, "corrupto"      # JSON roto o vacío
+
+
+def escribir_lock(ruta, datos):
+    """Escribe el lock JSON. Devuelve None si fue bien, o el motivo del fallo."""
+    _normalizar_atributos(ruta)      # Windows exige NORMAL antes de escribir
+    try:
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(datos, f, ensure_ascii=False, indent=2)
+        return None
+    except PermissionError:
+        return "denegado"
+    except Exception:
+        return "error"
+
+
+def _datos_lock(activo):
+    """Contenido del lock JSON."""
+    return {
+        "activo": bool(activo),
+        "pid": os.getpid(),
+        "inicio": int(time.time()),
+        "equipo": socket.gethostname(),
+    }
+
+
+def liberar_lock(ruta):
+    """Al salir: pone "activo": false en el JSON (no borra el archivo)."""
+    datos, _ = leer_lock(ruta)
+    try:
+        pid = int((datos or {}).get("pid") or 0)
+    except Exception:
+        pid = 0
+    if pid and pid != os.getpid():
+        return                      # el lock ya es de OTRO agente: no tocarlo
+    escribir_lock(ruta, _datos_lock(False))
+
+
+def _pid_parece_nuestro(pid):
+    """True si ese PID sigue vivo y sigue siendo el agente.
+
+    Evita el problema de Windows de reutilizar PIDs: si el PID viejo
+    ahora es de otro programa, NO es un duplicado y se puede arrancar.
+    """
+    if not proceso_vivo(pid):
+        return False
+    propio = os.path.basename(sys.executable).lower()
+    try:
+        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"],
+                           capture_output=True, text=True, timeout=5)
+        partes = (r.stdout or "").strip().split()
+        if len(partes) < 2 or not partes[1].isdigit() or int(partes[1]) != pid:
+            return False             # el proceso ya no existe
+        return partes[0].lower() == propio
+    except Exception:
+        return True                  # sin tasklist: nos fiamos de que esté vivo
+
+
+def pedir_clave_arranque(mensaje):
+    """Cuadro de contraseña que se usa AL ARRANCAR (lock ocupado o denied).
+
+    Devuelve True solo si se escribe la contraseña correcta.
+    Si no se puede abrir la ventana, devuelve False (no se arriesga).
+    """
+    import tkinter as tk
+    try:
+        raiz = tk.Tk()
+    except Exception:
+        return False
+    resultado = {"ok": False}
+    try:
+        raiz.title(f"{MI_TITULO} - Contraseña requerida")
+        raiz.geometry("430x210")
+        raiz.resizable(False, False)
+        raiz.configure(bg=UI_FONDO)
+        raiz.attributes("-topmost", True)
+        titulo_oscuro(raiz)
+        tk.Label(raiz, text=mensaje, font=("Segoe UI", 9), bg=UI_FONDO,
+                 fg=UI_TEXTO, wraplength=400, justify="left"
+                 ).pack(pady=(14, 6), padx=10)
+        entrada = tk.Entry(raiz, show="*", width=26, font=("Segoe UI", 10),
+                           bg=UI_TARJETA, fg=UI_TEXTO,
+                           insertbackground=UI_TEXTO, relief="solid", bd=1,
+                           highlightbackground=UI_BORDE)
+        entrada.pack(pady=4)
+        aviso = tk.Label(raiz, text="", fg=UI_ROJO, bg=UI_FONDO,
+                         font=("Segoe UI", 8))
+        aviso.pack()
+
+        def cerrar():
+            resultado["ok"] = False
+            raiz.destroy()
+
+        def verificar(_evento=None):
+            if clave_correcta(entrada.get()):
+                resultado["ok"] = True
+                raiz.destroy()
+            else:
+                aviso.config(text="Contraseña incorrecta (debe ser: water oposum).")
+
+        raiz.protocol("WM_DELETE_WINDOW", cerrar)
+        raiz.bind("<Return>", verificar)
+        tk.Button(raiz, text="Aceptar", command=verificar,
+                  bg=UI_AZUL_BG, fg="white", activebackground="#1e40af",
+                  activeforeground="white", relief="flat", bd=0,
+                  font=("Segoe UI", 9, "bold"), width=12,
+                  cursor="hand2").pack(pady=8)
+        entrada.focus_set()
+        raiz.after(150, raiz.lift)
+        raiz.mainloop()
+    finally:
+        try:
+            raiz.destroy()
+        except Exception:
+            pass
+    return bool(resultado["ok"])
+
+
+def adquirir_lock(ruta):
+    """Prepara el lock JSON antes de arrancar. True = puede seguir el agente.
+
+    - Libre u obsoleto (PID muerto o de otro programa) -> lo toma solo.
+    - Ocupado por OTRO agente vivo, o «denied» al leer/escribir
+      -> pide la CONTRASEÑA antes de tomar el control.
+    """
+    # Busca y mata TODO lock viejo (Temp y demás): solo manda el JSON nuevo
+    _limpiar_locks_viejos()
+
+    datos, motivo = leer_lock(ruta)
+    conflictivo = False
+    detalle = ""
+
+    if motivo == "denegado":
+        conflictivo = True
+        detalle = (f"No se pudo leer el archivo de bloqueo (acceso denegado):\n{ruta}")
+    elif motivo == "corrupto" or datos is None:
+        conflictivo = False         # no existe o está roto: se rehace solo
+    elif datos.get("activo"):
+        try:
+            pid = int(datos.get("pid") or 0)
+        except Exception:
+            pid = 0
+        if pid and pid != os.getpid() and _pid_parece_nuestro(pid):
+            conflictivo = True
+            detalle = f"Ya hay un agente corriendo en esta PC (PID {pid})."
+
+    if conflictivo:
+        if not pedir_clave_arranque(
+                f"{detalle}\n\n"
+                "Ingresa la contraseña para tomar el control y continuar:"):
+            return False            # sin contraseña -> este arranque se detiene
+
+    fallo = escribir_lock(ruta, _datos_lock(True))
+    if fallo == "denegado" and not conflictivo:
+        # Windows no deja escribir el lock (permisos / antivirus): se pide clave
+        if not pedir_clave_arranque(
+                "No se pudo escribir el archivo de bloqueo "
+                "(acceso denegado):\n"
+                f"{ruta}\n\nIngresa la contraseña para intentarlo de nuevo:"):
+            return False
+        fallo = escribir_lock(ruta, _datos_lock(True))
+    # Si aun así no se puede escribir, el agente sigue igualmente:
+    # mejor correr sin lock que impedir que se abra el agente.
+    return True
 
 
 # ------------------------------------------------------------
 #  Proceso agente: bandeja + interfaz + captura en hilo de fondo
 # ------------------------------------------------------------
 def agente():
-    # Evitar doble instancia
-    lock = os.path.join(os.environ.get("TEMP", "."), "agente_colegio.lock")
-    if comprobar_lock_duplicado(lock):
-        os._exit(42)   # ya hay uno corriendo -> este se detiene en silencio
-    with open(lock, "w") as f:
-        f.write(str(os.getpid()))
-    _ocultar_en_windows(lock)   # que no se note en la carpeta Temp
+    # Evitar doble instancia: lock JSON en la carpeta del agente
+    lock = LOCK_JSON
+    if not adquirir_lock(lock):
+        os._exit(42)   # ya hay uno corriendo / sin contraseña -> se detiene
 
     estado = {"conexion": "Iniciando...", "ventana": "", "ultimo": ""}
     cola = queue.Queue()
@@ -1092,7 +1381,7 @@ def agente():
             except Exception:
                 pass
         try:
-            os.remove(lock)
+            liberar_lock(lock)      # deja "activo": false en el JSON
         except Exception:
             pass
     os._exit(42)   # salida autorizada -> el vigilante no relanza

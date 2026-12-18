@@ -35,10 +35,11 @@ abren los alumnos en las PCs del colegio, usando sus direcciones IP.
 | `main.py`            | PC del profesor      | Interfaz (menú, carpetas, informes, PDF)|
 | `servidor.py`        | PC del profesor      | Recibe los reportes (va dentro de main) |
 | `agente.py`          | Cada PC del alumno   | Detecta y envía lo que se abre          |
+| `agente_colegio.lock.json` | Cada PC del alumno | Bloqueo de doble arranque (va **junto al agente** y tiene `"activo": true/false` + el PID) |
 | *(config oculta)* | Cada PC del alumno | IP del profesor (AppData oculto, sin JSON visible) |
 | *(cola oculta)*  | Cada PC del alumno | Registros pendientes si no llega al profesor |
 | `database.py`        | PC del profesor      | Guarda todo en `datos.json`             |
-| `datos.json`         | PC del profesor      | Base de datos (se crea sola)            |
+| `datos.json`         | PC del profesor      | Base de datos (se crea sola, **junto al `.exe`**, nunca en Temp) |
 
 ## Instalación
 
@@ -63,6 +64,9 @@ py main.py
 
 > Clic derecho en el ícono de la bandeja → menú:
 > **Abrir / Ocultar / Detener agente**.
+> Si al encender la PC aparece un cuadro de **contraseña** al arrancar, es el
+> agente pidiendo permiso porque hay otro agente activo o Windows daba
+> *acceso denegado* en `agente_colegio.lock.json` → escribe `water oposum`.
 > La IP guardada queda **oculta** en `AppData\Local\Microsoft\Windows\ShellCache\cfg.dat`
 > (atributos OCULTO + SISTEMA y contenido en base64). No hay ningún `.json` a la vista.
 > Se registra solo en el inicio de Windows (arranca oculto en la bandeja).

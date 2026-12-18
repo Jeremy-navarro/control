@@ -1,0 +1,1241 @@
+{
+  "computadoras": {
+    "192.168.0.104": {
+      "nombre": "PC-192.168.0.104",
+      "grupo": "Auto-detectadas",
+      "ultimo_visto": "2026-12-17 01:49:33",
+      "ip_retorno": "192.168.0.104"
+    }
+  },
+  "actividades": {
+    "192.168.0.104": [
+      {
+        "fecha": "2026-12-16 22:09:01",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 0.8,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:09:21",
+        "aplicacion": "Contraseña requerida",
+        "pagina": "",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:10:11",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 0.8,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:21:30",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:21:32",
+        "aplicacion": "Minecraft 1.20",
+        "pagina": "",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:21:34",
+        "aplicacion": "Bloc de notas",
+        "pagina": "Archivo sin título",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:28:10",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:28:12",
+        "aplicacion": "Minecraft 1.20",
+        "pagina": "",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:28:14",
+        "aplicacion": "Bloc de notas",
+        "pagina": "Archivo sin titulo",
+        "duracion_minutos": 0.0,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:30:03",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:31:23",
+        "aplicacion": "Fortnite  ",
+        "pagina": "",
+        "duracion_minutos": 1.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:33:04",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 1.7,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:33:14",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "config_agente.json - para los pc",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:33:34",
+        "aplicacion": "Fortnite  ",
+        "pagina": "",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:33:44",
+        "aplicacion": "Explorador de archivos",
+        "pagina": "para los pc",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:44:34",
+        "aplicacion": "Fortnite  ",
+        "pagina": "",
+        "duracion_minutos": 10.8,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:44:45",
+        "aplicacion": "Explorador de archivos",
+        "pagina": "software_colegio",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:48:03",
+        "aplicacion": "Opera",
+        "pagina": "BIENVENIDOS A FREDBEARS | FNAF Welcome To Fredbear's (COMPLETO) - YouTube",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:48:13",
+        "aplicacion": "Administrador de tareas",
+        "pagina": "",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:49:43",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 1.5,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:50:03",
+        "aplicacion": "Ventana de desbordamiento de la bandeja del sistema.",
+        "pagina": "",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:50:23",
+        "aplicacion": "Nueva notificación",
+        "pagina": "",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:50:53",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 0.5,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:51:13",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "config_agente.json - para los pc",
+        "duracion_minutos": 0.3,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:51:23",
+        "aplicacion": "Medal",
+        "pagina": "",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:52:03",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_minutos": 0.7,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:52:13",
+        "aplicacion": "Propiedades de AgenteColegio",
+        "pagina": "",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 22:52:23",
+        "aplicacion": "Explorador de archivos",
+        "pagina": "dist",
+        "duracion_minutos": 0.2,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:18:37",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "039daae4bd3d",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:18:39",
+        "aplicacion": "Minecraft 1.20",
+        "pagina": "",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "4aeeacc2c405",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:18:41",
+        "aplicacion": "Bloc de notas",
+        "pagina": "Archivo sin titulo",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "1db7293ecf26",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:18:41",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 0,
+        "duracion_minutos": 0.0,
+        "sesion_id": "2b4bec727334",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:21:13",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 8,
+        "duracion_minutos": 0.13,
+        "sesion_id": "612c2c2ea106",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-16 23:21:18"
+      },
+      {
+        "fecha": "2026-12-16 23:21:48",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "84991e9adaca",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:21:50",
+        "aplicacion": "Minecraft 1.20",
+        "pagina": "",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "4a926ba7ec23",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:21:52",
+        "aplicacion": "Bloc de notas",
+        "pagina": "Archivo sin titulo",
+        "duracion_segundos": 2,
+        "duracion_minutos": 0.03,
+        "sesion_id": "2892736f600e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:45:04",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 5,
+        "duracion_minutos": 0.08,
+        "sesion_id": "2049579fe2f2",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-16 23:58:32",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "d21fc0840837",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-16 23:58:39"
+      },
+      {
+        "fecha": "2026-12-16 23:58:46",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 5,
+        "duracion_minutos": 0.08,
+        "sesion_id": "51f938bcef4f",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:17:29",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 210,
+        "duracion_minutos": 3.5,
+        "sesion_id": "2d07a150423f",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:21:08",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "f289e8eae1bc",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:21:18"
+      },
+      {
+        "fecha": "2026-12-17 00:21:28",
+        "aplicacion": "Discord",
+        "pagina": "#：🌁・welcome﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "a120d388a03e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:21:38",
+        "aplicacion": "Discord",
+        "pagina": "#╭・stats-check﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 40,
+        "duracion_minutos": 0.67,
+        "sesion_id": "3f642c94f056",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:22:08"
+      },
+      {
+        "fecha": "2026-12-17 00:22:18",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "a5912e258d55",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:22:28",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "instrucciones.md - para los pc",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "2e02fbb52518",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:22:38",
+        "aplicacion": "Discord",
+        "pagina": "#╭・stats-check﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 30,
+        "duracion_minutos": 0.5,
+        "sesion_id": "5c2783a5a718",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:22:58"
+      },
+      {
+        "fecha": "2026-12-17 00:23:09",
+        "aplicacion": "Discord",
+        "pagina": "#╭：📃・mod-log﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 30,
+        "duracion_minutos": 0.5,
+        "sesion_id": "c8edbe9c8d66",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:23:29"
+      },
+      {
+        "fecha": "2026-12-17 00:23:39",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 70,
+        "duracion_minutos": 1.17,
+        "sesion_id": "1020d9a5e3c5",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:25:05"
+      },
+      {
+        "fecha": "2026-12-17 00:25:05",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 64,
+        "duracion_minutos": 1.07,
+        "sesion_id": "c8c2e7b17148",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:25:55"
+      },
+      {
+        "fecha": "2026-12-17 00:26:05",
+        "aplicacion": "Discord",
+        "pagina": "#╭：📃・mod-log﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "92740f0a874b",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:26:15",
+        "aplicacion": "Laboratorio",
+        "pagina": "Monitor en vivo",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "2d73313bc55d",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:26:25",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "637a93139faa",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:26:35",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "5ba3db18a10e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:26:45",
+        "aplicacion": "Discord",
+        "pagina": "#╭：📃・mod-log﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "7268ef746551",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:26:55",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 80,
+        "duracion_minutos": 1.33,
+        "sesion_id": "762cf11065de",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:28:05"
+      },
+      {
+        "fecha": "2026-12-17 00:28:15",
+        "aplicacion": "Discord",
+        "pagina": "#╭：📃・mod-log﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "2a6e7d9c6417",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:28:25",
+        "aplicacion": "Discord",
+        "pagina": "#╭：💬・chat﹒ˎˊ | Los Fantasmines",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "53842c9f5e4f",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:28:35",
+        "aplicacion": "Discord",
+        "pagina": "#bienvenida | Yggdrassil & Coffe",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "da5d52e213f3",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:28:45",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "79e69b50ac70",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:28:55",
+        "aplicacion": "Discord",
+        "pagina": "#🫶・𝕭𝖎𝖊𝖓𝖛𝖊𝖓𝖎𝖉𝖆𝖘 | 𝚃𝚒𝚛𝚎𝚡 𝚂𝚎𝚛𝚟𝚎𝚛",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "b78fb29db5dd",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:29:05",
+        "aplicacion": "Opera",
+        "pagina": "BIENVENIDOS A FREDBEARS | FNAF Welcome To Fredbear's (COMPLETO) - YouTube",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "19aa90df14ac",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:29:15"
+      },
+      {
+        "fecha": "2026-12-17 00:29:25",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 441,
+        "duracion_minutos": 7.35,
+        "sesion_id": "0a3c4b522ca2",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:36:36"
+      },
+      {
+        "fecha": "2026-12-17 00:36:46",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "1dedf37563e0",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:36:56",
+        "aplicacion": "PC-192.168.0.104 (192.168.0.104)",
+        "pagina": "Actividad",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "d3acc3a9d6ee",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:37:06"
+      },
+      {
+        "fecha": "2026-12-17 00:37:16",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 130,
+        "duracion_minutos": 2.17,
+        "sesion_id": "c9f645212054",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:39:16"
+      },
+      {
+        "fecha": "2026-12-17 00:39:26",
+        "aplicacion": "Discord",
+        "pagina": "@Kanco",
+        "duracion_segundos": 40,
+        "duracion_minutos": 0.67,
+        "sesion_id": "58900943f43a",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:39:56"
+      },
+      {
+        "fecha": "2026-12-17 00:40:06",
+        "aplicacion": "Discord",
+        "pagina": "@Wisteria",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "16ba7ac30f2a",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:40:16"
+      },
+      {
+        "fecha": "2026-12-17 00:40:27",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 80,
+        "duracion_minutos": 1.33,
+        "sesion_id": "2e5d724497c3",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:41:37"
+      },
+      {
+        "fecha": "2026-12-17 00:41:47",
+        "aplicacion": "Discord",
+        "pagina": "@Kanco",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "51690e48da2f",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:41:57",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 204,
+        "duracion_minutos": 3.4,
+        "sesion_id": "f4c30b44e775",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:45:11"
+      },
+      {
+        "fecha": "2026-12-17 00:45:21",
+        "aplicacion": "Contraseña del agente",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "7a79f955f987",
+        "en_curso": true,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:47:17",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 60,
+        "duracion_minutos": 1.0,
+        "sesion_id": "f9e628a15fdb",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:48:07"
+      },
+      {
+        "fecha": "2026-12-17 00:48:17",
+        "aplicacion": "Pantalla de PC-192.168.0.104 (192.168.0.104)",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "41990bf24da6",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:48:27",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "5bce70e1d88e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:48:37",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 190,
+        "duracion_minutos": 3.17,
+        "sesion_id": "e9dda00bacbb",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:51:38"
+      },
+      {
+        "fecha": "2026-12-17 00:51:48",
+        "aplicacion": "Opera",
+        "pagina": "BIENVENIDOS A FREDBEARS | FNAF Welcome To Fredbear's (COMPLETO) - YouTube",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "3fed2d9f8bcf",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:51:58"
+      },
+      {
+        "fecha": "2026-12-17 00:52:08",
+        "aplicacion": "Opera",
+        "pagina": "GitHub · El cambio es constante. GitHub te mantiene a la vanguardia. · GitHub · GitHub",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "b8a238a5e452",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:52:18",
+        "aplicacion": "Opera",
+        "pagina": "Sign in to GitHub · GitHub",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "0299aa779db9",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:52:28",
+        "aplicacion": "Opera",
+        "pagina": "GitHub",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "7496dceecf50",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:52:38"
+      },
+      {
+        "fecha": "2026-12-17 00:52:48",
+        "aplicacion": "Opera",
+        "pagina": "New repository",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "60db6edcb825",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:52:58"
+      },
+      {
+        "fecha": "2026-12-17 00:53:08",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 311,
+        "duracion_minutos": 5.18,
+        "sesion_id": "7f261b7361dd",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:58:08"
+      },
+      {
+        "fecha": "2026-12-17 00:58:19",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "963f845b4e31",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:58:29",
+        "aplicacion": "Laboratorio",
+        "pagina": "Monitor en vivo",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "bd69df60825e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 00:58:39",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 70,
+        "duracion_minutos": 1.17,
+        "sesion_id": "de5d713733e2",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:59:39"
+      },
+      {
+        "fecha": "2026-12-17 00:59:49",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "7911607c0f2e",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 00:59:59"
+      },
+      {
+        "fecha": "2026-12-17 01:00:09",
+        "aplicacion": "Opera",
+        "pagina": "Jeremy-navarro/control",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "e5152b6202b9",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:00:19",
+        "aplicacion": "Opera",
+        "pagina": "como - Buscar con Google",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "6fb56f8192a5",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:00:29"
+      },
+      {
+        "fecha": "2026-12-17 01:00:39",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "instrucciones.md - para los pc",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "2c04e1f9b2c7",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:00:49",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "requirements.txt - para los pc",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "45559472c8e7",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:00:59",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "AgenteColegio.spec - para los pc",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "df88abc85e8b",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:01:09",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "ControlColegio.spec - para los pc",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "712cc703be11",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:01:19",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "f05f69071d95",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:01:29",
+        "aplicacion": "Visual Studio Code",
+        "pagina": "ControlColegio.spec - para los pc",
+        "duracion_segundos": 40,
+        "duracion_minutos": 0.67,
+        "sesion_id": "ea3f80ad4c6e",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:01:59"
+      },
+      {
+        "fecha": "2026-12-17 01:02:09",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "70c93604558a",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:02:19"
+      },
+      {
+        "fecha": "2026-12-17 01:02:29",
+        "aplicacion": "Discord",
+        "pagina": "@Kanco",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "23a7662e3e9f",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:02:49",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "d4a2119535bf",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:03:09",
+        "aplicacion": "Medal",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "9777508690b1",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:03:29",
+        "aplicacion": "Program Manager",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "5630820bf626",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:03:59",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 110,
+        "duracion_minutos": 1.83,
+        "sesion_id": "a0f217166203",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:05:39"
+      },
+      {
+        "fecha": "2026-12-17 01:05:49",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "7256c8868055",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:05:59"
+      },
+      {
+        "fecha": "2026-12-17 01:06:09",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 30,
+        "duracion_minutos": 0.5,
+        "sesion_id": "b3bab3e0fdef",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:06:30"
+      },
+      {
+        "fecha": "2026-12-17 01:06:40",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "d558969f98f9",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:06:50",
+        "aplicacion": "PC-192.168.0.104 (192.168.0.104)",
+        "pagina": "Actividad",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "9e83bd17f815",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:07:00",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "52f532fc1f35",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:07:10",
+        "aplicacion": "Opera",
+        "pagina": "BIENVENIDOS A FREDBEARS | FNAF Welcome To Fredbear's (COMPLETO) - YouTube",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "602389002ad0",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:07:20",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "ad32b00e12f6",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:07:30",
+        "aplicacion": "Opera",
+        "pagina": "BIENVENIDOS A FREDBEARS | FNAF Welcome To Fredbear's (COMPLETO) - YouTube",
+        "duracion_segundos": 90,
+        "duracion_minutos": 1.5,
+        "sesion_id": "e0d4ac1fd275",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:08:50"
+      },
+      {
+        "fecha": "2026-12-17 01:09:00",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "c92c48bd00b2",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:09:10",
+        "aplicacion": "Explorador de archivos",
+        "pagina": "Descargas",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "97b9a58546f9",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:09:20",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 120,
+        "duracion_minutos": 2.0,
+        "sesion_id": "adb766dd01fc",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:11:10"
+      },
+      {
+        "fecha": "2026-12-17 01:11:30",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 481,
+        "duracion_minutos": 8.02,
+        "sesion_id": "34838182a0f5",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:19:21"
+      },
+      {
+        "fecha": "2026-12-17 01:19:31",
+        "aplicacion": "Éxito",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "f7e41645323e",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:19:41",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "5de8d45372da",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:19:51",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 1044,
+        "duracion_minutos": 17.4,
+        "sesion_id": "bedf0150fed5",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:37:05"
+      },
+      {
+        "fecha": "2026-12-17 01:36:34",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 5,
+        "duracion_minutos": 0.08,
+        "sesion_id": "f370ca869a5d",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:36:37",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "37435e083cb8",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:36:44"
+      },
+      {
+        "fecha": "2026-12-17 01:37:15",
+        "aplicacion": "Éxito",
+        "pagina": "",
+        "duracion_segundos": 30,
+        "duracion_minutos": 0.5,
+        "sesion_id": "38be8aa67d37",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:37:35"
+      },
+      {
+        "fecha": "2026-12-17 01:37:45",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 40,
+        "duracion_minutos": 0.67,
+        "sesion_id": "d9ca941b410e",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:38:15"
+      },
+      {
+        "fecha": "2026-12-17 01:38:25",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "a981cbc60dfe",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:38:35",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 150,
+        "duracion_minutos": 2.5,
+        "sesion_id": "7bb8e1be4237",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:40:55"
+      },
+      {
+        "fecha": "2026-12-17 01:41:05",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "eabe4d990705",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:41:15",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 50,
+        "duracion_minutos": 0.83,
+        "sesion_id": "e0aba6a0c7b9",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:41:55"
+      },
+      {
+        "fecha": "2026-12-17 01:42:05",
+        "aplicacion": "Colegio (Modo Local)",
+        "pagina": "Control de Laboratorio",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "d860f9923d51",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:42:15",
+        "aplicacion": "Éxito",
+        "pagina": "",
+        "duracion_segundos": 20,
+        "duracion_minutos": 0.33,
+        "sesion_id": "bd268a5657ec",
+        "en_curso": false,
+        "notas": "automático",
+        "fecha_fin": "2026-12-17 01:42:25"
+      },
+      {
+        "fecha": "2026-12-17 01:42:35",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "652a313965bd",
+        "en_curso": true,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:45:03",
+        "aplicacion": "Control de acceso web para computadores escolares · OpenCode",
+        "pagina": "",
+        "duracion_segundos": 10,
+        "duracion_minutos": 0.17,
+        "sesion_id": "cc44288b4ed6",
+        "en_curso": false,
+        "notas": "automático"
+      },
+      {
+        "fecha": "2026-12-17 01:49:33",
+        "aplicacion": "Google Chrome",
+        "pagina": "YouTube",
+        "duracion_segundos": 5,
+        "duracion_minutos": 0.08,
+        "sesion_id": "a16fe945c958",
+        "en_curso": false,
+        "notas": "automático"
+      }
+    ]
+  }
+}
