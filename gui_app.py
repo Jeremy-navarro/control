@@ -229,6 +229,7 @@ class AppColegio(tk.Tk):
         self.ventana_informe_abierta = False
         self.ip_seleccionado = None           # IP de la tarjeta elegida
         self._tarjetas = {}                   # ip -> widgets de su tarjeta
+        self._actividad_visto = {}            # ip -> cantidad de actividades ya vistas (contador)
         self._huella_base = None              # detecta cambios en la lista
         self._clave_agente = None             # contraseña del agente (sesión)
         self._ctx_comp = None                 # PC del clic derecho
@@ -772,10 +773,10 @@ class AppColegio(tk.Tk):
         # --- fila 4: botones ---
         f4 = tk.Frame(cuerpo, bg=TARJETA)
         f4.pack(fill="x", pady=(8, 0))
-        self._boton_mini(f4, "👁  Ver actividad",
-                         lambda: self._ver_actividad_ventana(ip, nombre),
-                         bg=PILL_AZUL_BG, fg=PILL_AZUL_TX,
-                         hover="#1e40af")
+        btn_act = self._boton_mini(f4, "👁  Ver actividad",
+                             lambda ip=ip, nombre=nombre: self._ver_actividad_ventana(ip, nombre),
+                             bg=PILL_AZUL_BG, fg=PILL_AZUL_TX,
+                             hover="#1e40af")
         self._boton_mini(f4, "✏️  Editar",
                          lambda: self._accion_editar_pc_dialog(
                              ip, nombre, grupo),
@@ -800,7 +801,10 @@ class AppColegio(tk.Tk):
             "lbl_visto": lbl_visto, "lbl_abre": lbl_abre,
             "lbl_grupo": lbl_grupo, "color_grupo": color_grupo,
             "bg_widgets": bg_widgets, "hover_job": None,
+            "btn_actividad": btn_act,
         }
+        # Contador inicial: cuántas actividades ya existen para esta IP
+        self._actividad_visto[ip] = len(obtener_actividad(ip))
 
         # Clic izquierdo = seleccionar · clic derecho = menú
         self._vincular_tarjeta(tarjeta, ip)
@@ -902,6 +906,24 @@ class AppColegio(tk.Tk):
                         text=("sin señal " + formatear_hace(visto))
                         if visto is not None else "sin señal")
                     t["lbl_abre"].config(text="—", fg=TEXTO_SUAVE)
+
+                # Contador de actividades nuevas en el botón
+                try:
+                    total = len(obtener_actividad(ip))
+                    visto = self._actividad_visto.get(ip, 0)
+                    nuevo = max(0, total - visto)
+                    btn = t.get("btn_actividad")
+                    if btn:
+                        if nuevo > 0:
+                            btn.config(
+                                text=f"👁  Ver actividad ({nuevo})",
+                                bg="#7c3aed", fg="white")
+                        else:
+                            btn.config(
+                                text="👁  Ver actividad",
+                                bg=PILL_AZUL_BG, fg=PILL_AZUL_TX)
+                except Exception:
+                    pass
             except tk.TclError:
                 pass
 
@@ -1644,6 +1666,11 @@ class AppColegio(tk.Tk):
             w.destroy()
         self._actividad_ip = ip
         self.ventana_actividad_abierta = {ip: ventana}
+        # Resetear contador de actividades nuevas para esta IP
+        self._actividad_visto[ip] = len(obtener_actividad(ip))
+        btn = self._tarjetas.get(ip, {}).get("btn_actividad")
+        if btn:
+            btn.config(text="👁  Ver actividad", bg=PILL_AZUL_BG, fg=PILL_AZUL_TX)
         try:
             self.notebook.tab(ventana, text=f"📜  {nombre}")
         except tk.TclError:

@@ -823,11 +823,18 @@ def crear_interfaz(cola, estado, detener_flag):
         messagebox.showinfo("Guardado", f"IP guardada: {ip}:{puerto}\n{msg}")
 
     def accion_borrar():
-        if messagebox.askyesno("Borrar", "Borrar la IP del profesor guardada?"):
+        def hacer_borrar():
             for c in cuadros:
                 c.delete(0, "end")
             guardar_config("", 5050)
             messagebox.showinfo("Borrado", "IP eliminada. El agente dejara de enviar.")
+
+        pedir_clave(
+            "Ingresa la contraseña para borrar la IP del profesor:",
+            lambda: messagebox.askyesno(
+                "Confirmar borrado", "Borrar la IP del profesor guardada?")
+            and hacer_borrar()
+        )
 
     botones = tk.Frame(marco, bg=UI_FONDO)
     botones.pack(pady=(8, 0))
@@ -907,8 +914,7 @@ def crear_interfaz(cola, estado, detener_flag):
                 dlg.destroy()
                 al_aceptar()
             else:
-                # Hint sutil para no dejar al profesor bloqueado
-                aviso.config(text="Contraseña incorrecta (debe ser: water oposum).")
+                aviso.config(text="Contraseña incorrecta.")
 
         dlg.protocol("WM_DELETE_WINDOW", cerrar)
         entrada.bind("<Return>", verificar)
@@ -934,31 +940,52 @@ def crear_interfaz(cola, estado, detener_flag):
     # --- Boton de arranque con Windows ---
     def alternar_inicio():
         """Activa/DESACTIVA el arranque automatico con Windows."""
-        if inicio_activado():
-            if messagebox.askyesno(
-                    "Desactivar arranque",
-                    "Quitar el arranque automatico con Windows?\n\n"
-                    "El agente NO se iniciara solo al encender la PC "
-                    "(tendras que abrirlo a mano cuando quieras usarlo)."):
-                if eliminar_inicio():
-                    _guardar_flag_inicio(False)
-                    actualizar_inicio()
-                    messagebox.showinfo(
-                        "Desactivado",
-                        "Listo: ya no arranca solo con Windows.")
-                else:
-                    messagebox.showerror("Error", "No se pudo quitar el arranque.")
-        else:
-            if messagebox.askyesno(
-                    "Activar arranque",
-                    "Activar el arranque automatico con Windows?\n\n"
-                    "El agente se iniciara solo (oculto) cada vez que "
-                    "se encienda la PC."):
+        def hacer_alterna(iniciar):
+            if iniciar:
                 _guardar_flag_inicio(True)
                 registrar_inicio()
                 actualizar_inicio()
-                messagebox.showinfo("Activado",
-                                    "Listo: arrancara solo con Windows.")
+                messagebox.showinfo("Activado", "Listo: arrancara solo con Windows.")
+            else:
+                if eliminar_inicio():
+                    _guardar_flag_inicio(False)
+                    actualizar_inicio()
+                    messagebox.showinfo("Desactivado", "Listo: ya no arranca solo con Windows.")
+        
+        def confirmar_alterna():
+            # Esta función se llama después de que la contraseña sea correcta
+            # y muestra el cuadro de confirmación. Si el usuario confirma,
+            # ejecuta la lógica real de alternar el arranque.
+            if inicio_activado():
+                # Caso: desactivar
+                if messagebox.askyesno(
+                        "Desactivar arranque",
+                        "Quitar el arranque automatico con Windows?\n\n"
+                        "El agente NO se iniciara solo al encender la PC "
+                        "(tendras que abrirlo a mano cuando quieras usarlo)."):
+                    if eliminar_inicio():
+                        _guardar_flag_inicio(False)
+                        actualizar_inicio()
+                        messagebox.showinfo(
+                            "Desactivado",
+                            "Listo: ya no arranca solo con Windows.")
+            else:
+                # Caso: activar
+                if messagebox.askyesno(
+                        "Activar arranque",
+                        "Activar el arranque automatico con Windows?\n\n"
+                        "El agente se iniciara solo (oculto) cada vez que "
+                        "se encienda la PC."):
+                    _guardar_flag_inicio(True)
+                    registrar_inicio()
+                    actualizar_inicio()
+                    messagebox.showinfo("Activado",
+                                        "Listo: arrancara solo con Windows.")
+        
+        pedir_clave(
+            "Ingresa la contraseña para alterar el arranque con Windows:",
+            confirmar_alterna
+        )
 
     def _guardar_flag_inicio(activo):
         """Guarda en la config oculta si el usuario quiere arranque automatico."""
@@ -1192,13 +1219,19 @@ def escribir_lock(ruta, datos):
         return "error"
 
 
-def _datos_lock(activo):
-    """Contenido del lock JSON."""
+def _datos_lock(activo, autorizado=False):
+    """Contenido del lock JSON.
+
+    `autorizado` registra que ya se escribi? la contrase?a correcta en este
+    arranque, para no volver a pedirla al iniciar la PC mientras el agente
+    siga vivo.
+    """
     return {
         "activo": bool(activo),
         "pid": os.getpid(),
         "inicio": int(time.time()),
         "equipo": socket.gethostname(),
+        "autorizado": bool(autorizado),
     }
 
 
@@ -1211,7 +1244,7 @@ def liberar_lock(ruta):
         pid = 0
     if pid and pid != os.getpid():
         return                      # el lock ya es de OTRO agente: no tocarlo
-    escribir_lock(ruta, _datos_lock(False))
+    escribir_lock(ruta, _datos_lock(False, autorizado=False))
 
 
 def _pid_parece_nuestro(pid):
@@ -1274,7 +1307,7 @@ def pedir_clave_arranque(mensaje):
                 resultado["ok"] = True
                 raiz.destroy()
             else:
-                aviso.config(text="Contraseña incorrecta (debe ser: water oposum).")
+                aviso.config(text="Contraseña incorrecta.")
 
         raiz.protocol("WM_DELETE_WINDOW", cerrar)
         raiz.bind("<Return>", verificar)
@@ -1323,12 +1356,21 @@ def adquirir_lock(ruta):
             detalle = f"Ya hay un agente corriendo en esta PC (PID {pid})."
 
     if conflictivo:
-        if not pedir_clave_arranque(
+        # Si el lock ya esta autorizado (se dio la contrasena en este
+        # arranque) y sigue siendo nuestro PID, no volvemos a pedirla.
+        ya_autorizado = bool((datos or {}).get("autorizado"))
+        try:
+            pid_lock = int((datos or {}).get("pid") or 0)
+        except Exception:
+            pid_lock = 0
+        if ya_autorizado and pid_lock == os.getpid():
+            pass  # sesion ya autorizada: se toma el lock sin pedir clave
+        elif not pedir_clave_arranque(
                 f"{detalle}\n\n"
                 "Ingresa la contraseña para tomar el control y continuar:"):
             return False            # sin contraseña -> este arranque se detiene
 
-    fallo = escribir_lock(ruta, _datos_lock(True))
+    fallo = escribir_lock(ruta, _datos_lock(True, autorizado=True))
     if fallo == "denegado" and not conflictivo:
         # Windows no deja escribir el lock (permisos / antivirus): se pide clave
         if not pedir_clave_arranque(
@@ -1336,7 +1378,7 @@ def adquirir_lock(ruta):
                 "(acceso denegado):\n"
                 f"{ruta}\n\nIngresa la contraseña para intentarlo de nuevo:"):
             return False
-        fallo = escribir_lock(ruta, _datos_lock(True))
+        fallo = escribir_lock(ruta, _datos_lock(True, autorizado=True))
     # Si aun así no se puede escribir, el agente sigue igualmente:
     # mejor correr sin lock que impedir que se abra el agente.
     return True
